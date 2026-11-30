@@ -1,0 +1,38 @@
+<svg width="1200" height="160" viewBox="0 0 1200 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="233 contributions in the last 12 months, 7 public projects, on GitHub since 2020, 4 problem spaces">
+  <style>
+    .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .bar { animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  </style>
+  <rect x=".75" y=".75" width="1198.5" height="158.5" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  
+  <g class="rise" style="animation-delay:0.15s">
+    <text x="40" y="46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9DA7B3">Contributions · last 12 months</text>
+    <text x="40" y="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#F0F6FC">233</text>
+    <rect x="40" y="106" width="210" height="4" rx="2" fill="#1F2937"/>
+    <rect class="bar" style="animation-delay:0.40s; transform-origin:40px 108px" x="40" y="106" width="210" height="4" rx="2" fill="#818CF8"/>
+    <text x="40" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#6E7681">15 public · 215 private · 3 new repos</text>
+  </g>
+  <g class="rise" style="animation-delay:0.30s">
+    <text x="330" y="46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9DA7B3">Public projects</text>
+    <text x="330" y="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#F0F6FC">7</text>
+    <rect x="330" y="106" width="210" height="4" rx="2" fill="#1F2937"/>
+    <rect class="bar" style="animation-delay:0.55s; transform-origin:330px 108px" x="330" y="106" width="210" height="4" rx="2" fill="#2DD4BF"/>
+    <text x="330" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#6E7681">plus 11 private repositories</text>
+  </g><line x1="306" y1="30" x2="306" y2="134" stroke="#30363D" stroke-opacity=".6"/>
+  <g class="rise" style="animation-delay:0.45s">
+    <text x="620" y="46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9DA7B3">Building on GitHub since</text>
+    <text x="620" y="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#F0F6FC">2020</text>
+    <rect x="620" y="106" width="210" height="4" rx="2" fill="#1F2937"/>
+    <rect class="bar" style="animation-delay:0.70s; transform-origin:620px 108px" x="620" y="106" width="210" height="4" rx="2" fill="#FBBF24"/>
+    <text x="620" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#6E7681">from notebooks to agent tooling</text>
+  </g><line x1="596" y1="30" x2="596" y2="134" stroke="#30363D" stroke-opacity=".6"/>
+  <g class="rise" style="animation-delay:0.60s">
+    <text x="910" y="46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#9DA7B3">Problem spaces</text>
+    <text x="910" y="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1" fill="#F0F6FC">4</text>
+    <rect x="910" y="106" width="210" height="4" rx="2" fill="#1F2937"/>
+    <rect class="bar" style="animation-delay:0.85s; transform-origin:910px 108px" x="910" y="106" width="210" height="4" rx="2" fill="#F472B6"/>
+    <text x="910" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#6E7681">agents · knowledge · voice · data</text>
+  </g><line x1="886" y1="30" x2="886" y2="134" stroke="#30363D" stroke-opacity=".6"/>
+</svg>

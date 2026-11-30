@@ -1,0 +1,64 @@
+<svg width="1200" height="230" viewBox="0 0 1200 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Journey: 2020 joined GitHub, 2023 data science and conversational AI, 2026 local-first tools and agent orchestration">
+  <style>
+    .draw { stroke-dasharray: 1000; animation: draw 2.4s cubic-bezier(.4,0,.2,1) both; }
+    .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .ring { animation: ring 3s ease-out infinite; }
+    .flow { animation: flow 1.2s linear infinite; }
+    @keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes ring { 0% { transform: scale(.7); opacity: .9; } 70%,100% { transform: scale(1.7); opacity: 0; } }
+    @keyframes flow { to { stroke-dashoffset: -16; } }
+  </style>
+  <defs>
+    <linearGradient id="line" x1="100" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6E7681"/><stop offset=".35" stop-color="#FBBF24"/>
+      <stop offset=".7" stop-color="#2DD4BF"/><stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="1198.5" height="228.5" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+  <path class="draw" d="M100 120H900" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+  <path class="flow" d="M900 120H1100" stroke="#F472B6" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+  
+  <g class="rise" style="animation-delay:0.30s">
+    <circle class="ring" style="animation-delay:0.30s; transform-origin:100px 120px" cx="100" cy="120" r="14" stroke="#6E7681" stroke-width="2"/>
+    <circle cx="100" cy="120" r="9" fill="#161B22" stroke="#6E7681" stroke-width="3"/>
+    <text x="100" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#6E7681">2020</text>
+    <text x="100" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">Joined GitHub</text>
+    <text x="100" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9DA7B3">first repos &amp; experiments</text>
+  </g>
+  <g class="rise" style="animation-delay:0.65s">
+    <circle class="ring" style="animation-delay:0.65s; transform-origin:300px 120px" cx="300" cy="120" r="14" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="300" cy="120" r="9" fill="#161B22" stroke="#38BDF8" stroke-width="3"/>
+    <text x="300" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#38BDF8">2023</text>
+    <text x="300" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">Data science</text>
+    <text x="300" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9DA7B3">regression, forecasting, Tableau</text>
+  </g>
+  <g class="rise" style="animation-delay:1.00s">
+    <circle class="ring" style="animation-delay:1.00s; transform-origin:500px 120px" cx="500" cy="120" r="14" stroke="#FBBF24" stroke-width="2"/>
+    <circle cx="500" cy="120" r="9" fill="#161B22" stroke="#FBBF24" stroke-width="3"/>
+    <text x="500" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#FBBF24">2023</text>
+    <text x="500" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">Conversational AI</text>
+    <text x="500" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9DA7B3">voice assistant · WhatsApp bot</text>
+  </g>
+  <g class="rise" style="animation-delay:1.35s">
+    <circle class="ring" style="animation-delay:1.35s; transform-origin:700px 120px" cx="700" cy="120" r="14" stroke="#2DD4BF" stroke-width="2"/>
+    <circle cx="700" cy="120" r="9" fill="#161B22" stroke="#2DD4BF" stroke-width="3"/>
+    <text x="700" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#2DD4BF">2026</text>
+    <text x="700" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">Local-first tools</text>
+    <text x="700" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9DA7B3">second brain + MCP server</text>
+  </g>
+  <g class="rise" style="animation-delay:1.70s">
+    <circle class="ring" style="animation-delay:1.70s; transform-origin:900px 120px" cx="900" cy="120" r="14" stroke="#818CF8" stroke-width="2"/>
+    <circle cx="900" cy="120" r="9" fill="#161B22" stroke="#818CF8" stroke-width="3"/>
+    <text x="900" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#818CF8">2026</text>
+    <text x="900" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">Agent orchestration</text>
+    <text x="900" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9DA7B3">visual pipelines &amp; automation</text>
+  </g>
+  <g class="rise" style="animation-delay:2.05s">
+    <circle class="ring" style="animation-delay:2.05s; transform-origin:1100px 120px" cx="1100" cy="120" r="14" stroke="#F472B6" stroke-width="2"/>
+    <circle cx="1100" cy="120" r="9" fill="#161B22" stroke="#F472B6" stroke-width="3" stroke-dasharray="4 4"/>
+    <text x="1100" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#F472B6">NEXT</text>
+    <text x="1100" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">What's next</text>
+    <text x="1100" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9DA7B3">more agents, more automation</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg width="600" height="244" viewBox="0 0 600 244" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NexusFlow: Drag-and-drop studio for composing agent pipelines: triggers, Gemini CLI workers, GitHub-synced skills and ready-made templates.">
+  <style>
+    .sweep { stroke-dasharray: 260 1400; animation: sweep 6s linear infinite; }
+    .glow { animation: glow 4s ease-in-out infinite; }
+    .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .nudge { animation: nudge 2.2s ease-in-out infinite; }
+    @keyframes sweep { to { stroke-dashoffset: -1660; } }
+    @keyframes glow { 0%,100% { opacity: .10; } 50% { opacity: .24; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes nudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(3px,-3px); } }
+  </style>
+  <defs>
+    <radialGradient id="g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(560 10) scale(320 220)">
+      <stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="584" height="228" rx="16" fill="#161B22"/>
+  <rect class="glow" x="8" y="8" width="584" height="228" rx="16" fill="url(#g)"/>
+  <rect x="8.5" y="8.5" width="583" height="227" rx="15.5" stroke="#30363D"/>
+  <rect class="sweep" x="8.5" y="8.5" width="583" height="227" rx="15.5" stroke="#818CF8" stroke-width="2" stroke-linecap="round"/>
+
+  <g class="rise">
+    <rect x="32" y="30" width="44" height="44" rx="11" fill="#818CF8" fill-opacity=".14" stroke="#818CF8" stroke-opacity=".45"/>
+    <g transform="translate(38 36)" stroke="#818CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="6" cy="8" r="4"/><circle cx="26" cy="8" r="4"/><circle cx="16" cy="26" r="4"/><path d="M10 8h12M8 11l6 11M24 11l-6 11"/></g>
+    <text x="92" y="50" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#F0F6FC">NexusFlow</text>
+    <rect x="92" y="58" width="89" height="20" rx="10" fill="#818CF8" fill-opacity=".14"/>
+    <text x="136" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" font-weight="600" fill="#818CF8">AI AGENTS</text>
+    <text x="193" y="72" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11" fill="#6E7681">2026</text>
+    <g class="nudge"><path d="M548 40l14-14M552 26h10v10" stroke="#9DA7B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g class="rise" style="animation-delay:.15s"><text x="32" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#9DA7B3">Drag-and-drop studio for composing agent pipelines: triggers,</text><text x="32" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#9DA7B3">Gemini CLI workers, GitHub-synced skills and ready-made</text><text x="32" y="162" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#9DA7B3">templates.</text></g>
+  <g class="rise" style="animation-delay:.3s"><rect x="32" y="190" width="103" height="26" rx="7" fill="#1C2330" stroke="#30363D"/><text x="84" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13" fill="#F0F6FC">JavaScript</text><rect x="143.0" y="190" width="79" height="26" rx="7" fill="#1C2330" stroke="#30363D"/><text x="183" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13" fill="#F0F6FC">Node.js</text><rect x="230.3" y="190" width="103" height="26" rx="7" fill="#1C2330" stroke="#30363D"/><text x="282" y="207" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13" fill="#F0F6FC">Gemini CLI</text></g>
+</svg>

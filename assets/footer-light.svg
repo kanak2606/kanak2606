@@ -1,0 +1,18 @@
+<svg width="1200" height="140" viewBox="0 0 1200 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thanks for stopping by">
+  <style>
+    .w1 { animation: wave 9s ease-in-out infinite alternate; }
+    .w2 { animation: wave 13s ease-in-out infinite alternate-reverse; }
+    .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes wave { to { transform: translateX(-200px); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  </style>
+  <defs><clipPath id="f"><rect width="1200" height="140" rx="16"/></clipPath></defs>
+  <g clip-path="url(#f)">
+    <rect width="1200" height="140" fill="#FFFFFF"/>
+    <path class="w1" d="M0 100 C150 70 250 130 400 100 S650 70 800 100 S1050 130 1200 100 S1450 70 1600 100 V140 H0Z" fill="#6366F1" fill-opacity=".18"/>
+    <path class="w2" d="M0 112 C150 132 250 92 400 112 S650 132 800 112 S1050 92 1200 112 S1450 132 1600 112 V140 H0Z" fill="#0D9488" fill-opacity=".16"/>
+  </g>
+  <rect x=".75" y=".75" width="1198.5" height="138.5" rx="15.25" stroke="#D0D7DE" stroke-width="1.5"/>
+  <text class="rise" x="600" y="58" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1F2328">Thanks for stopping by.</text>
+  <text class="rise" style="animation-delay:.25s" x="600" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#57606A">local-first · open by default · always shipping</text>
+</svg>
