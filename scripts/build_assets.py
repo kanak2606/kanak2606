@@ -170,12 +170,26 @@ def header(t, name):
 
 
 # --------------------------------------------------------------------------- stats strip
-def stats(t):
+DEFAULT_METRICS = {
+    "total_contributions": 234,
+    "public_commits": 16,
+    "private_contributions": 215,
+    "new_repos": 3,
+    "public_projects": 7,
+    "private_repos": 11,
+    "since_year": "2020",
+}
+
+
+def stats(t, m=None):
     c = THEMES[t]
+    m = m or DEFAULT_METRICS
+    contrib_sub = f"{m['public_commits']} public · {m['private_contributions']} private · {m['new_repos']} new repos"
+    priv_sub = f"plus {m['private_repos']} private repositories"
     cols = [
-        ("Contributions · last 12 months", "233", "15 public · 215 private · 3 new repos", c["indigo"]),
-        ("Public projects", "7", "plus 11 private repositories", c["teal"]),
-        ("Building on GitHub since", "2020", "from notebooks to agent tooling", c["amber"]),
+        ("Contributions · last 12 months", str(m["total_contributions"]), contrib_sub, c["indigo"]),
+        ("Public projects", str(m["public_projects"]), priv_sub, c["teal"]),
+        ("Building on GitHub since", str(m["since_year"]), "from notebooks to agent tooling", c["amber"]),
         ("Problem spaces", "4", "agents · knowledge · voice · data", c["pink"]),
     ]
     parts = []
@@ -192,7 +206,7 @@ def stats(t):
         if i:
             parts.append(f'<line x1="{x - 24}" y1="30" x2="{x - 24}" y2="134" stroke="{c["border"]}" stroke-opacity=".6"/>')
     return f"""
-<svg width="1200" height="160" viewBox="0 0 1200 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="233 contributions in the last 12 months, 7 public projects, on GitHub since 2020, 4 problem spaces">
+<svg width="1200" height="160" viewBox="0 0 1200 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{m['total_contributions']} contributions in the last 12 months, {m['public_projects']} public projects, on GitHub since {m['since_year']}, 4 problem spaces">
   <style>
     .rise {{ animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }}
     .bar {{ animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }}
