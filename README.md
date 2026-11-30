@@ -10,7 +10,8 @@
   <img src="https://komarev.com/ghpvc/?username=kanak2606&style=flat-square&color=818CF8&label=profile%20views" alt="Profile views" />
   <a href="https://github.com/kanak2606?tab=repositories"><img src="https://img.shields.io/badge/public%20projects-7-2DD4BF?style=flat-square&logo=github&logoColor=white" alt="Public projects" /></a>
   <a href="https://github.com/kanak2606?tab=followers"><img src="https://img.shields.io/github/followers/kanak2606?style=flat-square&color=F472B6&label=followers&logo=github&logoColor=white" alt="Followers" /></a>
-  <a href="https://m8ven.ai/mcp/kanak2606/manifest?s=readme"><img src="https://m8ven.ai/badge/mcp/kanak2606/manifest?variant=verified" alt="M8ven Verified Publisher" /></a>
+  <a href="https://m8ven.ai/publisher/kanak2606"><img src="https://m8ven.ai/badge/mcp/kanak2606/manifest?variant=verified" alt="M8ven Verified Publisher" /></a>
+  <a href="https://m8ven.ai/mcp/kanak2606/manifest?s=readme"><img src="https://m8ven.ai/badge/mcp/kanak2606/manifest" alt="M8ven Score" /></a>
 </p>
 
 <p align="center">
