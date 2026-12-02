@@ -63,7 +63,7 @@ I build tools that run on my own machine first — agent pipelines I can see and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-  <img src="./assets/stats-light.svg" alt="239 contributions in the last 12 months, 7 public projects, on GitHub since 2020" width="100%" />
+  <img src="./assets/stats-light.svg" alt="248 contributions in the last 12 months, 7 public projects, on GitHub since 2020" width="100%" />
 </picture>
 
 <picture>
@@ -182,7 +182,7 @@ Sales analysis for a superstore franchise plus food-demand forecasting for a mea
 ### Private Work
 
 <details>
-<summary><b>215 private contributions</b> across 11 private repositories in the last 12 months</summary>
+<summary><b>220 private contributions</b> across 12 private repositories in the last 12 months</summary>
 <br />
 
 Most of my day-to-day building happens in private repositories. Their names and contents stay private, but the activity counts toward the stats above.
