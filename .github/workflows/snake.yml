@@ -2,7 +2,7 @@ name: Contribution snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # daily refresh
+    - cron: "0 */6 * * *" # daily refresh (every 6h to keep today's count fresh)
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,6 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -22,6 +28,12 @@ jobs:
           outputs: |
             dist/github-snake.svg?color_snake=#6366F1
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#818CF8
+
+      - name: Enhance snake SVGs with labels and live daily activity stats
+        env:
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/enhance_snake.py --light dist/github-snake.svg --dark dist/github-snake-dark.svg
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
