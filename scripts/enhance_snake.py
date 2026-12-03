@@ -348,61 +348,177 @@ def build_live_hud(events: list[dict], total: int, duration_ms: int, theme: str)
     return "".join(css_rules), "".join(nodes)
 
 
-def build_last7_bars(last7: list[dict], theme: str) -> str:
+def monotone_cubic_path(pts: list[tuple[float, float]]) -> str:
+    """Build a smooth SVG cubic Bezier path with Fritsch-Carlson monotone tangents (no overshoot)."""
+    n = len(pts)
+    if n == 0:
+        return ""
+    if n == 1:
+        return f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    if n == 2:
+        return f"M{pts[0][0]:.1f} {pts[0][1]:.1f} L{pts[1][0]:.1f} {pts[1][1]:.1f}"
+
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    dx = [xs[i + 1] - xs[i] for i in range(n - 1)]
+    dy = [ys[i + 1] - ys[i] for i in range(n - 1)]
+    m = [dy[i] / dx[i] if dx[i] else 0.0 for i in range(n - 1)]
+
+    # Initial tangents
+    t = [0.0] * n
+    t[0] = m[0]
+    t[-1] = m[-1]
+    for i in range(1, n - 1):
+        if m[i - 1] * m[i] <= 0:
+            t[i] = 0.0
+        else:
+            t[i] = (m[i - 1] + m[i]) / 2.0
+
+    # Fritsch-Carlson monotonicity constraint
+    for i in range(n - 1):
+        if abs(m[i]) < 1e-9:
+            t[i] = 0.0
+            t[i + 1] = 0.0
+        else:
+            a = t[i] / m[i]
+            b = t[i + 1] / m[i]
+            h = (a * a + b * b) ** 0.5
+            if h > 3.0:
+                tau = 3.0 / h
+                t[i] = tau * a * m[i]
+                t[i + 1] = tau * b * m[i]
+
+    segs = [f"M{xs[0]:.1f} {ys[0]:.1f}"]
+    for i in range(n - 1):
+        c1x = xs[i] + dx[i] / 3.0
+        c1y = ys[i] + t[i] * dx[i] / 3.0
+        c2x = xs[i + 1] - dx[i] / 3.0
+        c2y = ys[i + 1] - t[i + 1] * dx[i] / 3.0
+        segs.append(f"C{c1x:.1f} {c1y:.1f} {c2x:.1f} {c2y:.1f} {xs[i + 1]:.1f} {ys[i + 1]:.1f}")
+    return " ".join(segs)
+
+
+def build_last7_line_graph(last7: list[dict], theme: str) -> tuple[str, str]:
+    """Return (extra_css, svg_markup) for the animated 7-day line + area chart."""
     c = THEMES[theme]
     sc = STAGE_COLORS[theme]
-    max_val = max((d["contributionCount"] for d in last7), default=1)
-    max_val = max(max_val, 1)
+    if not last7:
+        return "", ""
 
-    y_base = 656
-    max_h = 58
-    bar_w = 50
-    parts = []
+    max_val = max((int(d["contributionCount"]) for d in last7), default=1)
+    y_max = max(max_val, 2)
+    y_mid = round(y_max / 2)
+
+    y_top = 608.0
+    y_base = 694.0
+    chart_h = y_base - y_top
+    x_left = 368.0
+    x_right = 1134.0
+    start_x = 396.0
     n = len(last7)
-    start_cx = 396
-    step = 114
+    step = (1108.0 - start_x) / max(n - 1, 1)
 
+    pts: list[tuple[float, float]] = []
     for i, day in enumerate(last7):
         cnt = int(day["contributionCount"])
+        x = start_x + i * step
+        y = y_base - (cnt / y_max) * chart_h
+        pts.append((x, y))
+
+    line_d = monotone_cubic_path(pts)
+    area_d = f"{line_d} L{pts[-1][0]:.1f} {y_base:.1f} L{pts[0][0]:.1f} {y_base:.1f} Z"
+
+    parts: list[str] = []
+
+    # Horizontal dashed reference gridlines + Y-axis labels
+    for val, gy in ((y_max, y_top), (y_mid, (y_top + y_base) / 2.0), (0, y_base)):
+        dash = ' stroke-dasharray="4 5"' if val > 0 else ""
+        op = "0.45" if val > 0 else "0.75"
+        parts.append(
+            f'<line x1="{x_left:.1f}" y1="{gy:.1f}" x2="{x_right:.1f}" y2="{gy:.1f}" '
+            f'stroke="{c["border"]}" stroke-opacity="{op}" stroke-width="1"{dash}/>'
+        )
+        parts.append(
+            f'<text x="{x_left - 10:.1f}" y="{gy + 4:.1f}" text-anchor="end" font-family="{MONO}" '
+            f'font-size="11.5" fill="{c["faint"]}">{val}</text>'
+        )
+
+    # Vertical subtle day guide lines
+    for x, _ in pts:
+        parts.append(
+            f'<line x1="{x:.1f}" y1="{y_top:.1f}" x2="{x:.1f}" y2="{y_base:.1f}" '
+            f'stroke="{c["border"]}" stroke-opacity="0.28" stroke-dasharray="3 4"/>'
+        )
+
+    # Soft gradient area fill + main animated line + glowing traveling pulse
+    parts.append(f'<path class="sk-area-fade" d="{area_d}" fill="url(#sk-area-grad)"/>')
+    parts.append(
+        f'<path class="sk-line-draw" d="{line_d}" fill="none" stroke="url(#sk-line-grad)" '
+        f'stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    parts.append(
+        f'<path class="sk-line-flow" d="{line_d}" fill="none" stroke="{c["teal"]}" '
+        f'stroke-width="4.5" stroke-linecap="round" opacity="0.85" filter="url(#sk-soft-glow)"/>'
+    )
+
+    # Data point nodes, count labels, and day/date axis labels
+    today_x, today_y = pts[-1]
+    extra_css = (
+        f".sk-today-ring{{transform-origin:{today_x:.1f}px {today_y:.1f}px;"
+        f"animation:sk-ring 2.4s ease-out infinite}}"
+    )
+
+    for i, (day, (x, y)) in enumerate(zip(last7, pts)):
+        cnt = int(day["contributionCount"])
         is_today = (i == n - 1)
-        cx = start_cx + i * step
-        bx = cx - bar_w / 2
-        h = max(11, round((cnt / max_val) * max_h)) if cnt > 0 else 6
-        by = y_base - h
+        delay = 0.25 + i * 0.11
 
-        if cnt == 0:
-            fill = c["grid"]
+        if is_today:
+            parts.append(
+                f'<circle class="sk-today-ring" cx="{x:.1f}" cy="{y:.1f}" r="9" '
+                f'fill="none" stroke="{c["teal"]}" stroke-width="2.2"/>'
+            )
+            node_r = 7.2
+            node_fill = c["teal"]
+            node_stroke = c["panel2"]
+        elif cnt > 0:
+            node_r = 5.8
+            node_fill = sc["contrib_green"]
+            node_stroke = c["panel2"]
         else:
-            fill = sc["levels"].get(day.get("contributionLevel", "FIRST_QUARTILE"), sc["contrib_green"])
-
-        grow_delay = 0.08 + i * 0.07
-        wave_delay = i * 0.45
-        stroke_attr = f' stroke="{c["teal"]}" stroke-width="2"' if is_today else ""
-        bar_cls = "sk-today-bar" if is_today else ("sk-wave" if cnt > 0 else "")
-        bar_style = f' style="animation-delay:{wave_delay:.2f}s"' if (not is_today and cnt > 0) else ""
+            node_r = 4.2
+            node_fill = c["panel2"]
+            node_stroke = c["faint"]
 
         parts.append(
-            f'<g class="sk-bar" style="animation-delay:{grow_delay:.2f}s;transform-origin:{cx}px {y_base}px">'
-            f'<rect class="{bar_cls}"{bar_style} x="{bx:.1f}" y="{by:.1f}" width="{bar_w}" height="{h}" rx="7" '
-            f'fill="{fill}"{stroke_attr}/>'
-            f'</g>'
+            f'<circle class="sk-rise" style="animation-delay:{delay:.2f}s" '
+            f'cx="{x:.1f}" cy="{y:.1f}" r="{node_r}" fill="{node_fill}" '
+            f'stroke="{node_stroke}" stroke-width="2.5"/>'
         )
-        val_fill = c["teal"] if (is_today and cnt > 0) else (c["text"] if cnt > 0 else c["faint"])
+
+        val_fill = c["teal"] if is_today else (c["text"] if cnt > 0 else c["faint"])
         parts.append(
-            f'<text class="sk-rise" style="animation-delay:{grow_delay + 0.12:.2f}s" '
-            f'x="{cx}" y="{by - 8:.1f}" text-anchor="middle" font-family="{MONO}" '
-            f'font-size="17" font-weight="{"800" if cnt > 0 else "600"}" fill="{val_fill}">{cnt}</text>'
+            f'<text class="sk-rise" style="animation-delay:{delay + 0.08:.2f}s" '
+            f'x="{x:.1f}" y="{y - 14:.1f}" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="16.5" font-weight="{"800" if (cnt > 0 or is_today) else "600"}" '
+            f'fill="{val_fill}">{cnt}</text>'
         )
+
         wd = int(day.get("weekday", 0)) % 7
         lbl = "TODAY" if is_today else DAY_ABBR[wd]
         lbl_fill = c["teal"] if is_today else c["muted"]
         lbl_weight = "800" if is_today else "600"
+        short_d = fmt_date(day["date"], include_year=False)
         parts.append(
-            f'<text x="{cx}" y="678" text-anchor="middle" font-family="{MONO}" '
-            f'font-size="14" font-weight="{lbl_weight}" fill="{lbl_fill}">{lbl}</text>'
+            f'<text x="{x:.1f}" y="717" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="13.5" font-weight="{lbl_weight}" fill="{lbl_fill}">{lbl}</text>'
+        )
+        parts.append(
+            f'<text x="{x:.1f}" y="734" text-anchor="middle" font-family="{MONO}" '
+            f'font-size="11" fill="{c["faint"]}">{escape(short_d)}</text>'
         )
 
-    return "".join(parts)
+    return extra_css, "".join(parts)
 
 
 def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime) -> str:
@@ -465,8 +581,9 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime)
             f'</g>'
         )
 
-    # Full-width animated last 7 days strip
-    last7_bars = build_last7_bars(st["last7"], theme)
+    # Full-width animated last 7 days line graph
+    line_css, last7_graph = build_last7_line_graph(st["last7"], theme)
+    last7_avg = st["last7_total"] / max(len(st["last7"]), 1)
 
     # Stage legend (Snake + Less [0..4] More)
     legend_squares = "".join(
@@ -481,39 +598,43 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime)
         f"{today_cnt} today, current streak {st['current_streak']} days, best day {best_cnt} on {best_date}"
     )
 
+    area_top_op = "0.26" if theme == "dark" else "0.20"
+
     custom_css = f"""
 .sk-rise{{animation:sk-rise .55s cubic-bezier(.2,.7,.2,1) both}}
-.sk-bar{{animation:sk-bar-up .75s cubic-bezier(.2,.8,.2,1) both}}
 .sk-growx{{animation:sk-growx 1.1s cubic-bezier(.2,.7,.2,1) both}}
 .sk-pulse{{animation:sk-pulse 2.2s ease-in-out infinite;transform-origin:46px 40px}}
 .sk-pulse-today{{animation:sk-pulse 2.0s ease-in-out infinite;transform-origin:850px 52px}}
 .sk-snake-dot{{animation:sk-dot 1.8s ease-in-out infinite}}
 .sk-feed-sweep{{transform-origin:36px 148px;animation:sk-sweep {parsed['duration_ms']}ms linear infinite}}
-.sk-wave{{animation:sk-wave 4.2s ease-in-out infinite}}
-.sk-today-bar{{animation:sk-today-glow 2.4s ease-in-out infinite}}
+.sk-line-draw{{stroke-dasharray:1200;stroke-dashoffset:1200;animation:sk-draw 1.4s cubic-bezier(.2,.7,.2,1) .15s forwards}}
+.sk-line-flow{{stroke-dasharray:64 1136;stroke-dashoffset:1200;animation:sk-flow 3.8s linear infinite}}
+.sk-area-fade{{opacity:0;animation:sk-fade .9s ease-out .45s forwards}}
 .sk-eq1{{transform-origin:1129px 68px;animation:sk-eq 1.1s ease-in-out infinite alternate}}
 .sk-eq2{{transform-origin:1138px 68px;animation:sk-eq 0.85s ease-in-out .25s infinite alternate}}
 .sk-eq3{{transform-origin:1147px 68px;animation:sk-eq 1.25s ease-in-out .5s infinite alternate}}
 @keyframes sk-rise{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
-@keyframes sk-bar-up{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}
 @keyframes sk-growx{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
 @keyframes sk-sweep{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+@keyframes sk-draw{{to{{stroke-dashoffset:0}}}}
+@keyframes sk-flow{{from{{stroke-dashoffset:1200}}to{{stroke-dashoffset:0}}}}
+@keyframes sk-fade{{to{{opacity:1}}}}
 @keyframes sk-pulse{{0%,100%{{transform:scale(1);opacity:1}}50%{{transform:scale(1.9);opacity:.25}}}}
+@keyframes sk-ring{{0%{{transform:scale(.6);opacity:.95}}75%,100%{{transform:scale(2.2);opacity:0}}}}
 @keyframes sk-dot{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}
-@keyframes sk-wave{{0%,100%{{opacity:.84}}50%{{opacity:1}}}}
-@keyframes sk-today-glow{{0%,100%{{filter:drop-shadow(0 0 3px {c['teal']}55);opacity:.92}}50%{{filter:drop-shadow(0 0 9px {c['teal']}aa);opacity:1}}}}
 @keyframes sk-eq{{0%{{transform:scaleY(.28)}}100%{{transform:scaleY(1)}}}}
+{line_css}
 {hud_css}
 """.strip()
 
-    return f"""<svg width="1200" height="708" viewBox="0 0 1200 708" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(aria)}">
+    return f"""<svg width="1200" height="764" viewBox="0 0 1200 764" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(aria)}">
   <desc>Enhanced GitHub contribution snake generated with Platane/snk + custom daily activity telemetry</desc>
   <style>
 {parsed['snk_style']}
 {custom_css}
   </style>
   <defs>
-    <clipPath id="sk-frame"><rect width="1200" height="708" rx="16"/></clipPath>
+    <clipPath id="sk-frame"><rect width="1200" height="764" rx="16"/></clipPath>
     <clipPath id="sk-feed-clip"><rect x="36" y="96" width="1128" height="54" rx="12"/></clipPath>
     <radialGradient id="sk-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1120 10) scale(520 260)">
       <stop offset="0" stop-color="{c['indigo']}" stop-opacity="{sc['glow_opacity']}"/>
@@ -522,14 +643,25 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime)
     <linearGradient id="sk-sweep-grad" x1="36" y1="0" x2="1164" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="{c['indigo']}"/><stop offset=".6" stop-color="{c['teal']}"/><stop offset="1" stop-color="{sc['contrib_green']}"/>
     </linearGradient>
+    <linearGradient id="sk-line-grad" x1="396" y1="0" x2="1108" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="{c['indigo']}"/><stop offset=".55" stop-color="{sc['contrib_green']}"/><stop offset="1" stop-color="{c['teal']}"/>
+    </linearGradient>
+    <linearGradient id="sk-area-grad" x1="0" y1="604" x2="0" y2="696" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="{sc['contrib_green']}" stop-opacity="{area_top_op}"/>
+      <stop offset="1" stop-color="{c['teal']}" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sk-soft-glow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
 
   <!-- Outer card -->
   <g clip-path="url(#sk-frame)">
-    <rect width="1200" height="708" fill="{c['panel']}"/>
-    <rect width="1200" height="708" fill="url(#sk-glow)"/>
+    <rect width="1200" height="764" fill="{c['panel']}"/>
+    <rect width="1200" height="764" fill="url(#sk-glow)"/>
   </g>
-  <rect x=".75" y=".75" width="1198.5" height="706.5" rx="15.25" stroke="{c['border']}" stroke-width="1.5"/>
+  <rect x=".75" y=".75" width="1198.5" height="762.5" rx="15.25" stroke="{c['border']}" stroke-width="1.5"/>
 
   <!-- Row 1A: Header Title & Today Pill -->
   <g class="sk-rise">
@@ -583,15 +715,16 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime)
   <rect x="36" y="428" width="1128" height="122" rx="14" fill="{c['panel2']}" stroke="{c['border']}" stroke-width="1.2"/>
   {''.join(metric_parts)}
 
-  <!-- Tier 4: Full-Width Animated Last 7 Days Breakdown -->
-  <rect x="36" y="564" width="1128" height="128" rx="14" fill="{c['panel2']}" stroke="{c['border']}" stroke-width="1.2"/>
+  <!-- Tier 4: Full-Width Animated Last 7 Days Line Graph -->
+  <rect x="36" y="564" width="1128" height="182" rx="14" fill="{c['panel2']}" stroke="{c['border']}" stroke-width="1.2"/>
   <g class="sk-rise" style="animation-delay:.12s">
-    <text x="64" y="595" font-family="{MONO}" font-size="14.5" font-weight="700" letter-spacing=".8" fill="{c['muted']}">LAST 7 DAYS</text>
-    <text x="64" y="643" font-family="{SANS}" font-size="44" font-weight="800" letter-spacing="-1" fill="{c['text']}">{st['last7_total']:,}<tspan font-size="16" font-weight="600" fill="{c['muted']}"> contribs</tspan></text>
-    <text x="64" y="672" font-family="{MONO}" font-size="13" fill="{c['faint']}">daily breakdown · animated</text>
+    <text x="64" y="602" font-family="{MONO}" font-size="14.5" font-weight="700" letter-spacing=".8" fill="{c['muted']}">LAST 7 DAYS</text>
+    <text x="64" y="656" font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-1.2" fill="{c['text']}">{st['last7_total']:,}<tspan font-size="16" font-weight="600" fill="{c['muted']}"> contribs</tspan></text>
+    <text x="64" y="688" font-family="{MONO}" font-size="14" font-weight="600" fill="{c['teal']}">avg {last7_avg:.1f} / day</text>
+    <text x="64" y="714" font-family="{MONO}" font-size="12.5" fill="{c['faint']}">daily trend · updated daily</text>
   </g>
-  <line x1="326" y1="582" x2="326" y2="674" stroke="{c['border']}" stroke-opacity=".65"/>
-  {last7_bars}
+  <line x1="322" y1="584" x2="322" y2="726" stroke="{c['border']}" stroke-opacity=".65"/>
+  {last7_graph}
 </svg>
 """
 
