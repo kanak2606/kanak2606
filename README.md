@@ -16,10 +16,10 @@
 
 <p align="center">
   <a href="#about"><b>About</b></a> &nbsp;·&nbsp;
-  <a href="#toolbox"><b>Toolbox</b></a> &nbsp;·&nbsp;
-  <a href="#selected-work"><b>Selected Work</b></a> &nbsp;·&nbsp;
   <a href="#activity"><b>Activity</b></a> &nbsp;·&nbsp;
-  <a href="#everything-ive-built-so-far"><b>Everything I've Built</b></a>
+  <a href="#everything-ive-built-so-far"><b>Everything I've Built</b></a> &nbsp;·&nbsp;
+  <a href="#selected-work"><b>Selected Work</b></a> &nbsp;·&nbsp;
+  <a href="#toolbox"><b>Toolbox</b></a>
 </p>
 
 ## About
@@ -29,35 +29,6 @@ I build tools that run on my own machine first — agent pipelines I can see and
 | Building | Exploring | Background |
 | :-- | :-- | :-- |
 | Local-first agent tooling and MCP servers | Gemini CLI agents, browser automation, skill-based workflows | Data analysis, regression modelling, Tableau |
-
-## Toolbox
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cjs%2Cts%2Creact%2Cvite%2Cnodejs%2Cfastapi%2Csqlite%2Chtml%2Ccss&theme=dark&perline=10" />
-    <img src="https://skillicons.dev/icons?i=py%2Cjs%2Cts%2Creact%2Cvite%2Cnodejs%2Cfastapi%2Csqlite%2Chtml%2Ccss&theme=light&perline=10" alt="Python, JavaScript, TypeScript, React, Vite, Node.js, FastAPI, SQLite, HTML, CSS" />
-  </picture>
-  <br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cbash%2Cpowershell%2Clinux%2Cwindows%2Cvscode&theme=dark&perline=10" />
-    <img src="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cbash%2Cpowershell%2Clinux%2Cwindows%2Cvscode&theme=light&perline=10" alt="Git, GitHub, GitHub Actions, Bash, PowerShell, Linux, Windows, VS Code" />
-  </picture>
-</p>
-
-<p align="center"><sub>Also in the mix: Model Context Protocol · Gemini CLI · OpenAI API · Twilio · Jupyter · Tableau · Termux</sub></p>
-
-## Selected Work
-
-<p align="center"><sub>Every card is clickable — it opens the repository.</sub></p>
-
-<p align="center">
-  <a href="https://github.com/kanak2606/nexusflow"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-nexusflow-dark.svg" /><img src="./assets/card-nexusflow-light.svg" alt="NexusFlow — visual AI agent orchestration" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/manifest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-manifest-dark.svg" /><img src="./assets/card-manifest-light.svg" alt="Manifest — local-first second brain with MCP" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Voice-Assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-voice-dark.svg" /><img src="./assets/card-voice-light.svg" alt="Voice Assistant — Python desktop assistant" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Whatsapp-Chatbot-Openai-Twilio"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-whatsapp-dark.svg" /><img src="./assets/card-whatsapp-light.svg" alt="WhatsApp AI Bot — OpenAI and Twilio chatbot" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Movie-Ratings-Dataset-Analysis-"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-movies-dark.svg" /><img src="./assets/card-movies-light.svg" alt="Movie Ratings Analysis — regression-based imputation" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Predicting-Steel-Item-Prices-A-Regression-Analysis-using-Daily-Offers-Dataset"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-steel-dark.svg" /><img src="./assets/card-steel-light.svg" alt="Steel Price Regression — price prediction" width="49%" /></picture></a>
-</p>
 
 ## Activity
 
@@ -188,6 +159,35 @@ Sales analysis for a superstore franchise plus food-demand forecasting for a mea
 Most of my day-to-day building happens in private repositories. Their names and contents stay private, but the activity counts toward the stats above.
 
 </details>
+
+## Selected Work
+
+<p align="center"><sub>Every card is clickable — it opens the repository.</sub></p>
+
+<p align="center">
+  <a href="https://github.com/kanak2606/nexusflow"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-nexusflow-dark.svg" /><img src="./assets/card-nexusflow-light.svg" alt="NexusFlow — visual AI agent orchestration" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/manifest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-manifest-dark.svg" /><img src="./assets/card-manifest-light.svg" alt="Manifest — local-first second brain with MCP" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Voice-Assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-voice-dark.svg" /><img src="./assets/card-voice-light.svg" alt="Voice Assistant — Python desktop assistant" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Whatsapp-Chatbot-Openai-Twilio"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-whatsapp-dark.svg" /><img src="./assets/card-whatsapp-light.svg" alt="WhatsApp AI Bot — OpenAI and Twilio chatbot" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Movie-Ratings-Dataset-Analysis-"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-movies-dark.svg" /><img src="./assets/card-movies-light.svg" alt="Movie Ratings Analysis — regression-based imputation" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Predicting-Steel-Item-Prices-A-Regression-Analysis-using-Daily-Offers-Dataset"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-steel-dark.svg" /><img src="./assets/card-steel-light.svg" alt="Steel Price Regression — price prediction" width="49%" /></picture></a>
+</p>
+
+## Toolbox
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cjs%2Cts%2Creact%2Cvite%2Cnodejs%2Cfastapi%2Csqlite%2Chtml%2Ccss&theme=dark&perline=10" />
+    <img src="https://skillicons.dev/icons?i=py%2Cjs%2Cts%2Creact%2Cvite%2Cnodejs%2Cfastapi%2Csqlite%2Chtml%2Ccss&theme=light&perline=10" alt="Python, JavaScript, TypeScript, React, Vite, Node.js, FastAPI, SQLite, HTML, CSS" />
+  </picture>
+  <br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cbash%2Cpowershell%2Clinux%2Cwindows%2Cvscode&theme=dark&perline=10" />
+    <img src="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cbash%2Cpowershell%2Clinux%2Cwindows%2Cvscode&theme=light&perline=10" alt="Git, GitHub, GitHub Actions, Bash, PowerShell, Linux, Windows, VS Code" />
+  </picture>
+</p>
+
+<p align="center"><sub>Also in the mix: Model Context Protocol · Gemini CLI · OpenAI API · Twilio · Jupyter · Tableau · Termux</sub></p>
 
 <br />
 
