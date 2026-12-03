@@ -33,11 +33,16 @@ jobs:
         env:
           PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/enhance_snake.py --light dist/github-snake.svg --dark dist/github-snake-dark.svg
+        run: >
+          python scripts/enhance_snake.py
+          --light dist/github-snake.svg
+          --dark dist/github-snake-dark.svg
+          --out-light dist-enhanced/github-snake.svg
+          --out-dark dist-enhanced/github-snake-dark.svg
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
-          build_dir: dist
+          build_dir: dist-enhanced
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
