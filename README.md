@@ -34,7 +34,7 @@ I build tools that run on my own machine first — agent pipelines I can see and
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-  <img src="./assets/stats-light.svg" alt="248 contributions in the last 12 months, 7 public projects, on GitHub since 2020" width="100%" />
+  <img src="./assets/stats-light.svg" alt="266 contributions in the last 12 months, 7 public projects, on GitHub since 2020" width="100%" />
 </picture>
 
 <picture>
