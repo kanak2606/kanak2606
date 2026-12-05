@@ -13,11 +13,11 @@ import os
 import re
 import subprocess
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from build_assets import MONO, SANS, THEMES
+from build_assets import IST, MONO, SANS, THEMES, esc_attr, trunc
 
 LOGIN = os.environ.get("GITHUB_REPOSITORY_OWNER", "kanak2606")
 
@@ -521,7 +521,7 @@ def build_last7_line_graph(last7: list[dict], theme: str) -> tuple[str, str]:
     return extra_css, "".join(parts)
 
 
-def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime) -> str:
+def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime, trigger_label: str = "") -> str:
     c = THEMES[theme]
     sc = STAGE_COLORS[theme]
     st = compute_stats(calendar)
@@ -548,8 +548,11 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime)
     today_unit = "contribution" if today_cnt == 1 else "contributions"
     today_accent = c["teal"] if today_cnt > 0 else c["indigo"]
 
-    # Updated timestamp
-    updated_str = updated_utc.strftime("%b %d, %Y · %H:%M UTC")
+    # Updated timestamp (IST for local clarity + trigger source)
+    updated_ist = updated_utc.astimezone(IST)
+    updated_str = updated_ist.strftime("%b %d, %Y · %H:%M IST")
+    if trigger_label:
+        updated_str = f"{updated_str} · {trunc(trigger_label, 28)}"
 
     # Full-width 4-metric strip (matching stats-dark.svg typography scale!)
     best_cnt = int(st["best_day"]["contributionCount"])
@@ -627,7 +630,7 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime)
 {hud_css}
 """.strip()
 
-    return f"""<svg width="1200" height="764" viewBox="0 0 1200 764" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(aria)}">
+    return f"""<svg width="1200" height="764" viewBox="0 0 1200 764" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{esc_attr(aria)}">
   <desc>Enhanced GitHub contribution snake generated with Platane/snk + custom daily activity telemetry</desc>
   <style>
 {parsed['snk_style']}
@@ -721,7 +724,7 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime)
     <text x="64" y="602" font-family="{MONO}" font-size="14.5" font-weight="700" letter-spacing=".8" fill="{c['muted']}">LAST 7 DAYS</text>
     <text x="64" y="656" font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-1.2" fill="{c['text']}">{st['last7_total']:,}<tspan font-size="16" font-weight="600" fill="{c['muted']}"> contribs</tspan></text>
     <text x="64" y="688" font-family="{MONO}" font-size="14" font-weight="600" fill="{c['teal']}">avg {last7_avg:.1f} / day</text>
-    <text x="64" y="714" font-family="{MONO}" font-size="12.5" fill="{c['faint']}">daily trend · updated daily</text>
+    <text x="64" y="714" font-family="{MONO}" font-size="12.5" fill="{c['faint']}">daily trend · real-time sync</text>
   </g>
   <line x1="322" y1="584" x2="322" y2="726" stroke="{c['border']}" stroke-opacity=".65"/>
   {last7_graph}
@@ -736,6 +739,7 @@ def main() -> None:
     parser.add_argument("--out-light", type=Path, help="Optional output path for light SVG (defaults to --light)")
     parser.add_argument("--out-dark", type=Path, help="Optional output path for dark SVG (defaults to --dark)")
     parser.add_argument("--login", default=LOGIN, help="GitHub username")
+    parser.add_argument("--trigger", default=os.environ.get("TRIGGER_SOURCE", ""), help="Event/trigger label")
     parser.add_argument("--calendar-json", type=Path, help="Optional cached GraphQL JSON for offline testing")
     args = parser.parse_args()
 
@@ -759,7 +763,7 @@ def main() -> None:
         if not src:
             continue
         raw_svg = src.read_text(encoding="utf-8")
-        enhanced = enhance_svg(raw_svg, calendar, theme, now_utc)
+        enhanced = enhance_svg(raw_svg, calendar, theme, now_utc, args.trigger)
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(enhanced, encoding="utf-8")
         print(f"Enhanced {theme} snake SVG -> {dst} ({len(enhanced):,} bytes)")

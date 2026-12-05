@@ -1,6 +1,6 @@
-<svg width="1200" height="230" viewBox="0 0 1200 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Journey: 2020 joined GitHub, 2023 data science and conversational AI, 2026 local-first tools and agent orchestration">
+<svg width="1200" height="236" viewBox="0 0 1200 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live journey timeline updated Dec 06 · 00:15 IST">
   <style>
-    .draw { stroke-dasharray: 1000; animation: draw 2.4s cubic-bezier(.4,0,.2,1) both; }
+    .draw { stroke-dasharray: 1000; animation: draw 2.2s cubic-bezier(.4,0,.2,1) both; }
     .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
     .ring { animation: ring 3s ease-out infinite; }
     .flow { animation: flow 1.2s linear infinite; }
@@ -15,50 +15,51 @@
       <stop offset=".7" stop-color="#0D9488"/><stop offset="1" stop-color="#6366F1"/>
     </linearGradient>
   </defs>
-  <rect x=".75" y=".75" width="1198.5" height="228.5" rx="16" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
-  <path class="draw" d="M100 120H900" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
-  <path class="flow" d="M900 120H1100" stroke="#DB2777" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
+  <rect x=".75" y=".75" width="1198.5" height="234.5" rx="16" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
+  <text x="1164" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="11.5" fill="#8C959F">LIVE TIMELINE · UPDATED Dec 06 · 00:15 IST</text>
+  <path class="draw" d="M100 124H900" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+  <path class="flow" d="M900 124H1100" stroke="#DB2777" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"/>
   
-  <g class="rise" style="animation-delay:0.30s">
-    <circle class="ring" style="animation-delay:0.30s; transform-origin:100px 120px" cx="100" cy="120" r="14" stroke="#8C959F" stroke-width="2"/>
-    <circle cx="100" cy="120" r="9" fill="#FFFFFF" stroke="#8C959F" stroke-width="3"/>
-    <text x="100" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#8C959F">2020</text>
-    <text x="100" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Joined GitHub</text>
-    <text x="100" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">first repos &amp; experiments</text>
+  <g class="rise" style="animation-delay:0.25s">
+    <circle class="ring" style="animation-delay:0.25s; transform-origin:100px 124px" cx="100" cy="124" r="14" stroke="#8C959F" stroke-width="2"/>
+    <circle cx="100" cy="124" r="9" fill="#FFFFFF" stroke="#8C959F" stroke-width="3"/>
+    <text x="100" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#8C959F">2020</text>
+    <text x="100" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Joined GitHub</text>
+    <text x="100" y="192" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#57606A">21 total repos built</text>
   </g>
-  <g class="rise" style="animation-delay:0.65s">
-    <circle class="ring" style="animation-delay:0.65s; transform-origin:300px 120px" cx="300" cy="120" r="14" stroke="#0284C7" stroke-width="2"/>
-    <circle cx="300" cy="120" r="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="3"/>
-    <text x="300" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#0284C7">2023</text>
-    <text x="300" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Data science</text>
-    <text x="300" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">regression, forecasting, Tableau</text>
+  <g class="rise" style="animation-delay:0.53s">
+    <circle class="ring" style="animation-delay:0.53s; transform-origin:300px 124px" cx="300" cy="124" r="14" stroke="#0284C7" stroke-width="2"/>
+    <circle cx="300" cy="124" r="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="3"/>
+    <text x="300" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#0284C7">2023</text>
+    <text x="300" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Data science</text>
+    <text x="300" y="192" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#57606A">3 repos · 11 commits</text>
   </g>
-  <g class="rise" style="animation-delay:1.00s">
-    <circle class="ring" style="animation-delay:1.00s; transform-origin:500px 120px" cx="500" cy="120" r="14" stroke="#D97706" stroke-width="2"/>
-    <circle cx="500" cy="120" r="9" fill="#FFFFFF" stroke="#D97706" stroke-width="3"/>
-    <text x="500" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#D97706">2023</text>
-    <text x="500" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Conversational AI</text>
-    <text x="500" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">voice assistant · WhatsApp bot</text>
+  <g class="rise" style="animation-delay:0.81s">
+    <circle class="ring" style="animation-delay:0.81s; transform-origin:500px 124px" cx="500" cy="124" r="14" stroke="#D97706" stroke-width="2"/>
+    <circle cx="500" cy="124" r="9" fill="#FFFFFF" stroke="#D97706" stroke-width="3"/>
+    <text x="500" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#D97706">2023</text>
+    <text x="500" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Conversational AI</text>
+    <text x="500" y="192" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#57606A">2 repos · 18 commits</text>
   </g>
-  <g class="rise" style="animation-delay:1.35s">
-    <circle class="ring" style="animation-delay:1.35s; transform-origin:700px 120px" cx="700" cy="120" r="14" stroke="#0D9488" stroke-width="2"/>
-    <circle cx="700" cy="120" r="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
-    <text x="700" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#0D9488">2026</text>
-    <text x="700" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Local-first tools</text>
-    <text x="700" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">second brain + MCP server</text>
+  <g class="rise" style="animation-delay:1.09s">
+    <circle class="ring" style="animation-delay:1.09s; transform-origin:700px 124px" cx="700" cy="124" r="14" stroke="#0D9488" stroke-width="2"/>
+    <circle cx="700" cy="124" r="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
+    <text x="700" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#0D9488">2026</text>
+    <text x="700" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Local-first tools</text>
+    <text x="700" y="192" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#57606A">manifest · 12 commits</text>
   </g>
-  <g class="rise" style="animation-delay:1.70s">
-    <circle class="ring" style="animation-delay:1.70s; transform-origin:900px 120px" cx="900" cy="120" r="14" stroke="#6366F1" stroke-width="2"/>
-    <circle cx="900" cy="120" r="9" fill="#FFFFFF" stroke="#6366F1" stroke-width="3"/>
-    <text x="900" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#6366F1">2026</text>
-    <text x="900" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Agent orchestration</text>
-    <text x="900" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">visual pipelines &amp; automation</text>
+  <g class="rise" style="animation-delay:1.37s">
+    <circle class="ring" style="animation-delay:1.37s; transform-origin:900px 124px" cx="900" cy="124" r="14" stroke="#6366F1" stroke-width="2"/>
+    <circle cx="900" cy="124" r="9" fill="#FFFFFF" stroke="#6366F1" stroke-width="3"/>
+    <text x="900" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#6366F1">2026</text>
+    <text x="900" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">Agent orchestration</text>
+    <text x="900" y="192" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#57606A">nexusflow · 34 commits</text>
   </g>
-  <g class="rise" style="animation-delay:2.05s">
-    <circle class="ring" style="animation-delay:2.05s; transform-origin:1100px 120px" cx="1100" cy="120" r="14" stroke="#DB2777" stroke-width="2"/>
-    <circle cx="1100" cy="120" r="9" fill="#FFFFFF" stroke="#DB2777" stroke-width="3" stroke-dasharray="4 4"/>
-    <text x="1100" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#DB2777">NEXT</text>
-    <text x="1100" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">What's next</text>
-    <text x="1100" y="188" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606A">more agents, more automation</text>
+  <g class="rise" style="animation-delay:1.65s">
+    <circle class="ring" style="animation-delay:1.65s; transform-origin:1100px 124px" cx="1100" cy="124" r="14" stroke="#DB2777" stroke-width="2"/>
+    <circle cx="1100" cy="124" r="9" fill="#FFFFFF" stroke="#DB2777" stroke-width="3" stroke-dasharray="4 4"/>
+    <text x="1100" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" font-weight="700" fill="#DB2777">LIVE</text>
+    <text x="1100" y="170" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1F2328">nexusflow</text>
+    <text x="1100" y="192" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#57606A">280 contribs · 00:15 IST</text>
   </g>
 </svg>

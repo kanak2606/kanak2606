@@ -1,4 +1,4 @@
-<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kanak Poddar — building local-first AI agents, MCP tools, automation and data projects">
+<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kanak Poddar — live GitHub portfolio updated Dec 06 · 00:15 IST">
   <style>
     .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
     .line { animation: line .5s ease-out both; }
@@ -44,7 +44,7 @@
   <g class="rise" style="animation-delay:.1s">
     <circle class="pulse" cx="72" cy="64" r="5" fill="#0D9488"/>
     <circle cx="72" cy="64" r="5" fill="#0D9488"/>
-    <text x="88" y="69" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#57606A">hello, world — I'm</text>
+    <text x="88" y="69" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#57606A">hello, world — live · Dec 06 · 00:15 IST</text>
   </g>
   <text class="rise" style="animation-delay:.3s" x="54" y="136" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5" fill="url(#nameGrad)">Kanak Poddar</text>
 
@@ -74,24 +74,24 @@
   </g>
   
     <g class="rise" style="animation-delay:0.90s">
-      <rect x="56" y="226" width="101" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
-      <text x="107" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">AI Agents</text>
+      <rect x="56" y="226" width="99" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="106" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">AI Agents</text>
     </g>
     <g class="rise" style="animation-delay:1.02s">
-      <rect x="167.10000000000002" y="226" width="54" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
-      <text x="194" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">MCP</text>
+      <rect x="165.10000000000002" y="226" width="52" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="191" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">MCP</text>
     </g>
     <g class="rise" style="animation-delay:1.14s">
-      <rect x="230.8" y="226" width="109" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
-      <text x="285" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">Automation</text>
+      <rect x="226.8" y="226" width="107" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="280" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">Automation</text>
     </g>
     <g class="rise" style="animation-delay:1.26s">
-      <rect x="349.8" y="226" width="125" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
-      <text x="412" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">Data Science</text>
+      <rect x="343.8" y="226" width="123" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="405" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">Data Science</text>
     </g>
     <g class="rise" style="animation-delay:1.38s">
-      <rect x="484.6" y="226" width="156" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
-      <text x="563" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">Python · JS · TS</text>
+      <rect x="476.6" y="226" width="218" height="30" rx="15" fill="#F6F8FA" stroke="#D0D7DE"/>
+      <text x="585" y="246" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12.5" fill="#57606A">JavaScript · Jupyter No…</text>
     </g>
 
   <!-- terminal -->
@@ -99,8 +99,8 @@
     <rect x="770" y="44" width="380" height="224" rx="14" fill="#FFFFFF" fill-opacity=".92" stroke="#D0D7DE"/>
     <path d="M770 58a14 14 0 0 1 14-14h352a14 14 0 0 1 14 14v22H770z" fill="#F6F8FA"/>
     <circle cx="792" cy="62" r="5.5" fill="#FF5F57"/><circle cx="810" cy="62" r="5.5" fill="#FEBC2E"/><circle cx="828" cy="62" r="5.5" fill="#28C840"/>
-    <text x="960" y="67" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#8C959F">~/kanak — zsh</text>
-    <text class="line" style="animation-delay:0.60s" x="796" y="116" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#1F2328"><tspan fill="#0D9488">$ </tspan>whoami</text><text class="line" style="animation-delay:1.05s" x="796" y="141" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#57606A">kanak poddar · builder</text><text class="line" style="animation-delay:1.50s" x="796" y="166" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#1F2328"><tspan fill="#0D9488">$ </tspan>ls ./interests</text><text class="line" style="animation-delay:1.95s" x="796" y="191" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#6366F1">agents  mcp  automation  data</text><text class="line" style="animation-delay:2.40s" x="796" y="216" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#1F2328"><tspan fill="#0D9488">$ </tspan>cat status.txt</text><text class="line" style="animation-delay:2.85s" x="796" y="241" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#D97706">shipping local-first tools</text>
-    <text class="line" style="animation-delay:3.3s" x="796" y="266" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="14" fill="#0D9488">$ <tspan class="blink" fill="#1F2328">▍</tspan></text>
+    <text x="960" y="67" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="12" fill="#8C959F">~/kanak — live · 00:15 IST</text>
+    <text class="line" style="animation-delay:0.60s" x="796" y="116" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13.5" fill="#1F2328"><tspan fill="#0D9488">$ </tspan>gh pulse --live</text><text class="line" style="animation-delay:0.95s" x="796" y="141" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13.5" fill="#6366F1">280 contribs · 0 today · 6d streak</text><text class="line" style="animation-delay:1.30s" x="796" y="166" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13.5" fill="#1F2328"><tspan fill="#0D9488">$ </tspan>git log -1 nexusflow</text><text class="line" style="animation-delay:1.65s" x="796" y="191" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13.5" fill="#57606A">feat(studio): highlight canvas nod…</text><text class="line" style="animation-delay:2.00s" x="796" y="216" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13.5" fill="#1F2328"><tspan fill="#0D9488">$ </tspan>sync --status</text><text class="line" style="animation-delay:2.35s" x="796" y="241" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13.5" fill="#D97706">live · Dec 06 · 00:15 IST</text>
+    <text class="line" style="animation-delay:2.8s" x="796" y="261" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, Menlo, monospace" font-size="13.5" fill="#0D9488">$ <tspan fill="#57606A">watching 21 repos </tspan><tspan class="blink" fill="#1F2328">▍</tspan></text>
   </g>
 </svg>
