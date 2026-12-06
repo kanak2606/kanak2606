@@ -143,8 +143,13 @@ def header(t: str, name: str, m: dict | None = None) -> str:
     latest = m.get("latest_project") or {}
     latest_name = latest.get("name", "nexusflow")
     latest_msg = trunc(latest.get("last_commit_msg") or "live sync active", 35)
-    top_langs = [l["name"] for l in m.get("top_languages", [])[:3]] or ["Python", "JS", "TS"]
-    lang_chip = " · ".join(top_langs[:3])
+    top_langs = [
+        l["name"].replace("Jupyter Notebook", "Jupyter")
+        for l in m.get("top_languages", [])[:3]
+    ] or ["Python", "JavaScript", "Jupyter"]
+    short_map = {"JavaScript": "JS", "TypeScript": "TS", "Jupyter": "Jupyter"}
+    chip_langs = [short_map.get(x, x) for x in top_langs[:3]]
+    lang_chip = " · ".join(chip_langs)
 
     phrases = [
         "building local-first AI agents",
@@ -286,18 +291,25 @@ def stats(t: str, m: dict | None = None) -> str:
     latest = m.get("latest_project") or {}
     latest_name = latest.get("name", "nexusflow")
     latest_commits = latest.get("commits", 0)
-    top_langs = [l["name"].replace("Jupyter Notebook", "Jupyter") for l in m.get("top_languages", [])[:3]] or ["JavaScript", "Python"]
+    top_langs = [l["name"].replace("Jupyter Notebook", "Jupyter") for l in m.get("top_languages", [])[:3]] or ["Python", "JavaScript", "Jupyter"]
+    primary_lang = "Python" if any(l["name"] == "Python" for l in m.get("top_languages", [])) else top_langs[0]
+    secondary_langs = [x for x in top_langs if x != primary_lang][:2] or ["JavaScript", "Jupyter"]
+    primary_obj = next((l for l in m.get("top_languages", []) if l["name"] == primary_lang), None)
+    py_repo_count = sum(
+        1 for r in (m.get("recent_public_repos") or [])
+        if r.get("lang") == "Python" or any(lg.get("name") == "Python" for lg in (r.get("langs") or []))
+    )
 
     contrib_sub = f"{m['public_commits']} public · {m['private_contributions']} private · {m['new_repos']} new"
     proj_sub = f"plus {m['private_repos']} private · {m['total_all_commits']:,} commits"
     streak_sub = f"{m['today_count']} today · {m['last7_total']} in 7d · best {m['best_day_count']}"
-    stack_sub = f"{' · '.join(top_langs[1:3]) or 'HTML · CSS'} · since {m['since_year']}"
+    stack_sub = f"{' · '.join(secondary_langs)} · since {m['since_year']}"
 
     cols = [
         ("Contributions · 12 months", f"{m['total_contributions']:,}", contrib_sub, c["indigo"], 1.0),
         ("Public projects", str(m["public_projects"]), proj_sub, c["teal"], min(1.0, max(0.25, m["public_projects"] / max(m["total_repos"], 1)))),
         ("Current streak", f"{m['current_streak']}d", streak_sub, c["amber"], min(1.0, max(0.2, m["current_streak"] / max(m["longest_streak"], 1)))),
-        ("Primary language", top_langs[0], stack_sub, c["pink"], (m["top_languages"][0]["pct"] / 100.0) if m.get("top_languages") else 0.7),
+        ("Primary language", primary_lang, stack_sub, c["pink"], min(1.0, max(0.35, py_repo_count / max(m["public_projects"], 1))) if primary_obj else 0.7),
     ]
     parts = []
     for i, (label, big, sub, accent, fill_ratio) in enumerate(cols):

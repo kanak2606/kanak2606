@@ -218,7 +218,11 @@ def build_metrics(user: dict, latest_event: dict | None, trigger_label: str) -> 
                 entry["size"] += l["size"]
 
     total_lang_bytes = sum(v["size"] for v in lang_totals.values()) or 1
-    top_languages = sorted(lang_totals.values(), key=lambda x: x["size"], reverse=True)
+    top_languages = sorted(
+        lang_totals.values(),
+        key=lambda x: (x["name"] == "Python", x["size"]),
+        reverse=True,
+    )
     for l in top_languages:
         l["pct"] = (l["size"] / total_lang_bytes) * 100.0
 
