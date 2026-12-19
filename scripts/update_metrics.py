@@ -114,6 +114,52 @@ def github_graphql(token: str, login: str) -> dict:
     return data["data"]["user"]
 
 
+TODAY_COMMITS_QUERY = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+      restrictedContributionsCount
+      totalIssueContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+      totalRepositoryContributions
+    }
+  }
+}
+"""
+
+
+def fetch_today_commits(token: str, login: str, day_iso: str) -> dict | None:
+    payload = json.dumps(
+        {
+            "query": TODAY_COMMITS_QUERY,
+            "variables": {
+                "login": login,
+                "from": f"{day_iso}T00:00:00Z",
+                "to": f"{day_iso}T23:59:59Z",
+            },
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": f"{login}-profile-updater",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if "errors" in data:
+            return None
+        return data["data"]["user"]["contributionsCollection"]
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, TypeError):
+        return None
+
+
 def fetch_latest_public_event(token: str, login: str) -> dict | None:
     req = urllib.request.Request(
         f"https://api.github.com/users/{login}/events?per_page=5",
@@ -154,7 +200,12 @@ def compute_monthly_series(calendar: dict) -> list[tuple[str, int]]:
     return [(MONTH_NAMES[int(k[5:7])], buckets[k]) for k in keys]
 
 
-def build_metrics(user: dict, latest_event: dict | None, trigger_label: str) -> tuple[dict, str]:
+def build_metrics(
+    user: dict,
+    latest_event: dict | None,
+    trigger_label: str,
+    today_breakdown: dict | None = None,
+) -> tuple[dict, str]:
     contrib = user["contributionsCollection"]
     cal = contrib["contributionCalendar"]
     cal_stats = compute_stats(cal)
@@ -243,6 +294,17 @@ def build_metrics(user: dict, latest_event: dict | None, trigger_label: str) -> 
         else:
             trigger_label = f"sync -> {latest_project['name']}"
 
+    today_date = str(cal_stats["today"].get("date") or now_utc.astimezone(IST).strftime("%Y-%m-%d"))
+    today_count = int(cal_stats["today"]["contributionCount"])
+    if today_breakdown:
+        today_public_commits = int(today_breakdown.get("totalCommitContributions") or 0)
+        today_private_contribs = int(today_breakdown.get("restrictedContributionsCount") or 0)
+        today_commits = today_public_commits + today_private_contribs
+    else:
+        today_public_commits = today_count
+        today_private_contribs = 0
+        today_commits = today_count
+
     metrics = {
         "total_contributions": int(cal["totalContributions"]),
         "public_commits": int(contrib["totalCommitContributions"]),
@@ -257,7 +319,11 @@ def build_metrics(user: dict, latest_event: dict | None, trigger_label: str) -> 
         "total_public_commits": total_public_commits,
         "followers": int((user.get("followers") or {}).get("totalCount") or 0),
         "since_year": user["createdAt"][:4],
-        "today_count": int(cal_stats["today"]["contributionCount"]),
+        "today_date": today_date,
+        "today_count": today_count,
+        "today_commits": today_commits,
+        "today_public_commits": today_public_commits,
+        "today_private_contribs": today_private_contribs,
         "last7_total": int(cal_stats["last7_total"]),
         "current_streak": int(cal_stats["current_streak"]),
         "longest_streak": int(cal_stats["longest_streak"]),
@@ -275,6 +341,9 @@ def build_metrics(user: dict, latest_event: dict | None, trigger_label: str) -> 
         "total_contributions": metrics["total_contributions"],
         "public_commits": metrics["public_commits"],
         "private_contributions": metrics["private_contributions"],
+        "today_date": metrics["today_date"],
+        "today_commits": metrics["today_commits"],
+        "today_public_commits": metrics["today_public_commits"],
         "new_repos": metrics["new_repos"],
         "public_projects": metrics["public_projects"],
         "private_repos": metrics["private_repos"],
@@ -325,12 +394,32 @@ def update_readme(m: dict) -> None:
         rf"\g<1>{m['public_projects']}\g<2>",
         text,
     )
+    today_commits = int(m.get("today_commits", m.get("today_count", 0)))
+    commit_word = "commit" if today_commits == 1 else "commits"
+    today_badge_color = "3FB950" if today_commits > 0 else "818CF8"
+    today_badge_url = (
+        f"https://img.shields.io/badge/commits%20today-{today_commits}-{today_badge_color}"
+        "?style=flat-square&logo=git&logoColor=white"
+    )
+    if "img.shields.io/badge/commits%20today-" in text:
+        text = re.sub(
+            r"https://img\.shields\.io/badge/commits%20today-[^\"')]+",
+            today_badge_url,
+            text,
+        )
+    else:
+        badge_anchor = f'  <a href="https://github.com/{LOGIN}?tab=overview"><img src="{today_badge_url}" alt="Commits today" /></a>\n'
+        text = re.sub(
+            r'(<a href="https://github\.com/' + re.escape(LOGIN) + r'/[^"]*"><img src="https://img\.shields\.io/badge/latest%20push-[^"]*" alt="Latest push" /></a>\r?\n)',
+            r"\1" + badge_anchor,
+            text,
+        )
 
     # 2. Live sync status line
     sync_line = (
         f"<!-- LIVE-SYNC-BAR:START -->\n"
         f'<p align="center"><sub>⚡ <b>Real-time sync</b> · Last updated: <b>{ist_full}</b> '
-        f'(<code>{utc_full}</code>) · Latest push: <a href="https://github.com/{LOGIN}/{latest_name}"><b>{latest_name}</b></a> '
+        f'(<code>{utc_full}</code>) · Today: <b>{today_commits} {commit_word}</b> · Latest push: <a href="https://github.com/{LOGIN}/{latest_name}"><b>{latest_name}</b></a> '
         f'({latest_date}) · Trigger: <code>{trig}</code></sub></p>\n'
         f"<!-- LIVE-SYNC-BAR:END -->"
     )
@@ -346,6 +435,7 @@ def update_readme(m: dict) -> None:
     text = re.sub(
         r'(stats-light\.svg[^"]*" alt=")[^"]*(")',
         rf"\g<1>{m['total_contributions']} contributions in the last 12 months, "
+        rf"{today_commits} commits today, "
         rf"{m['public_projects']} public projects, updated {ist_full}\g<2>",
         text,
     )
@@ -406,8 +496,11 @@ def main() -> None:
 
     token = get_token()
     user = github_graphql(token, LOGIN)
+    cal_stats = compute_stats(user["contributionsCollection"]["contributionCalendar"])
+    today_date = str(cal_stats["today"].get("date") or datetime.now(IST).strftime("%Y-%m-%d"))
+    today_breakdown = fetch_today_commits(token, LOGIN, today_date)
     latest_event = fetch_latest_public_event(token, LOGIN)
-    metrics, fingerprint = build_metrics(user, latest_event, args.trigger)
+    metrics, fingerprint = build_metrics(user, latest_event, args.trigger, today_breakdown)
 
     prev_fp = ""
     if STATE_FILE.exists():
@@ -434,6 +527,8 @@ def main() -> None:
                 "updated_utc": metrics["updated_utc"].isoformat(),
                 "trigger": metrics["trigger_label"],
                 "total_contributions": metrics["total_contributions"],
+                "today_date": metrics["today_date"],
+                "today_commits": metrics["today_commits"],
                 "latest_project": metrics["latest_project"]["name"],
             },
             indent=2,
@@ -445,6 +540,7 @@ def main() -> None:
     print(
         f"Updated live portfolio: {metrics['total_contributions']} contributions "
         f"({metrics['public_commits']} public, {metrics['private_contributions']} private, {metrics['new_repos']} new), "
+        f"{metrics['today_commits']} commits today ({metrics['today_public_commits']} public, {metrics['today_private_contribs']} private), "
         f"{metrics['public_projects']} public projects, {metrics['private_repos']} private repos, "
         f"latest={metrics['latest_project']['name']} ({metrics['latest_project']['commits']} commits)."
     )

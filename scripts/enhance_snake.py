@@ -101,6 +101,47 @@ def fetch_calendar(login: str, token: str) -> dict:
     return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
+def fetch_today_commits(login: str, token: str, day_iso: str) -> int | None:
+    query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          restrictedContributionsCount
+        }
+      }
+    }
+    """
+    payload = json.dumps(
+        {
+            "query": query,
+            "variables": {
+                "login": login,
+                "from": f"{day_iso}T00:00:00Z",
+                "to": f"{day_iso}T23:59:59Z",
+            },
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": f"{login}-snake-enhancer",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        if "errors" in data:
+            return None
+        col = data["data"]["user"]["contributionsCollection"]
+        return int(col.get("totalCommitContributions") or 0) + int(col.get("restrictedContributionsCount") or 0)
+    except Exception:
+        return None
+
+
 def fmt_date(iso: str, include_year: bool = True) -> str:
     dt = datetime.strptime(iso, "%Y-%m-%d")
     base = f"{MONTH_ABBR[dt.month]} {dt.day:02d}"
@@ -521,7 +562,14 @@ def build_last7_line_graph(last7: list[dict], theme: str) -> tuple[str, str]:
     return extra_css, "".join(parts)
 
 
-def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime, trigger_label: str = "") -> str:
+def enhance_svg(
+    raw_svg: str,
+    calendar: dict,
+    theme: str,
+    updated_utc: datetime,
+    trigger_label: str = "",
+    today_commits: int | None = None,
+) -> str:
     c = THEMES[theme]
     sc = STAGE_COLORS[theme]
     st = compute_stats(calendar)
@@ -544,8 +592,10 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime,
 
     # Today pill
     today_cnt = int(st["today"]["contributionCount"])
+    today_commits_val = today_cnt if today_commits is None else int(today_commits)
     today_short = fmt_date(st["today"]["date"], include_year=False).upper()
     today_unit = "contribution" if today_cnt == 1 else "contributions"
+    today_commit_unit = "COMMIT" if today_commits_val == 1 else "COMMITS"
     today_accent = c["teal"] if today_cnt > 0 else c["indigo"]
 
     # Updated timestamp (IST for local clarity + trigger source)
@@ -598,7 +648,7 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime,
 
     aria = (
         f"Contribution activity for {LOGIN}: {st['total']} contributions in the last 12 months, "
-        f"{today_cnt} today, current streak {st['current_streak']} days, best day {best_cnt} on {best_date}"
+        f"{today_cnt} today ({today_commits_val} commits), current streak {st['current_streak']} days, best day {best_cnt} on {best_date}"
     )
 
     area_top_op = "0.26" if theme == "dark" else "0.20"
@@ -678,7 +728,7 @@ def enhance_svg(raw_svg: str, calendar: dict, theme: str, updated_utc: datetime,
     <rect x="824" y="20" width="340" height="64" rx="14" fill="{today_accent}" fill-opacity=".11" stroke="{today_accent}" stroke-opacity=".48" stroke-width="1.5"/>
     <circle class="sk-pulse-today" cx="850" cy="52" r="6" fill="{today_accent}"/>
     <circle cx="850" cy="52" r="6" fill="{today_accent}"/>
-    <text x="870" y="43" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="1" fill="{today_accent}">TODAY · {escape(today_short)}</text>
+    <text x="870" y="43" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="{today_accent}">TODAY · {escape(today_short)} · {today_commits_val:,} {today_commit_unit}</text>
     <text x="870" y="72" font-family="{SANS}" font-size="23" font-weight="800" fill="{c['text']}">{today_cnt:,} {today_unit}</text>
     <rect class="sk-eq1" x="1126" y="42" width="5" height="26" rx="2.5" fill="{today_accent}" opacity=".85"/>
     <rect class="sk-eq2" x="1135" y="36" width="5" height="32" rx="2.5" fill="{today_accent}"/>
@@ -750,9 +800,12 @@ def main() -> None:
             if "data" in raw_cal
             else raw_cal
         )
+        today_commits = None
     else:
         token = get_token()
         calendar = fetch_calendar(args.login, token)
+        st_tmp = compute_stats(calendar)
+        today_commits = fetch_today_commits(args.login, token, str(st_tmp["today"].get("date") or datetime.now(IST).strftime("%Y-%m-%d")))
 
     now_utc = datetime.now(timezone.utc)
 
@@ -763,7 +816,7 @@ def main() -> None:
         if not src:
             continue
         raw_svg = src.read_text(encoding="utf-8")
-        enhanced = enhance_svg(raw_svg, calendar, theme, now_utc, args.trigger)
+        enhanced = enhance_svg(raw_svg, calendar, theme, now_utc, args.trigger, today_commits=today_commits)
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(enhanced, encoding="utf-8")
         print(f"Enhanced {theme} snake SVG -> {dst} ({len(enhanced):,} bytes)")

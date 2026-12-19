@@ -106,7 +106,11 @@ DEFAULT_METRICS = {
     "total_all_commits": 300,
     "total_public_commits": 70,
     "since_year": "2020",
+    "today_date": "2026-12-05",
     "today_count": 0,
+    "today_commits": 0,
+    "today_public_commits": 0,
+    "today_private_contribs": 0,
     "last7_total": 56,
     "current_streak": 7,
     "longest_streak": 12,
@@ -193,9 +197,10 @@ def header(t: str, name: str, m: dict | None = None) -> str:
     </g>""")
         cx += w + 10
 
+    today_commits = int(m.get("today_commits", m.get("today_count", 0)))
     term_lines = [
         ("$", "gh pulse --live", c["teal"], c["text"]),
-        ("", trunc(f"{m['total_contributions']:,} contribs · {m['today_count']} today · {m['current_streak']}d streak", 37), None, c["indigo"]),
+        ("", trunc(f"{m['total_contributions']:,} contribs · {today_commits}c today · {m['current_streak']}d streak", 38), None, c["indigo"]),
         ("$", trunc(f"git log -1 {latest_name}", 34), c["teal"], c["text"]),
         ("", latest_msg, None, c["muted"]),
         ("$", "sync --status", c["teal"], c["text"]),
@@ -300,36 +305,50 @@ def stats(t: str, m: dict | None = None) -> str:
         if r.get("lang") == "Python" or any(lg.get("name") == "Python" for lg in (r.get("langs") or []))
     )
 
-    contrib_sub = f"{m['public_commits']} public · {m['private_contributions']} private · {m['new_repos']} new"
-    proj_sub = f"plus {m['private_repos']} private · {m['total_all_commits']:,} commits"
-    streak_sub = f"{m['today_count']} today · {m['last7_total']} in 7d · best {m['best_day_count']}"
-    stack_sub = f"{' · '.join(secondary_langs)} · since {m['since_year']}"
+    today_commits = int(m.get("today_commits", m.get("today_count", 0)))
+    today_pub = int(m.get("today_public_commits", today_commits))
+    today_priv = int(m.get("today_private_contribs", 0))
+    today_cnt = int(m.get("today_count", today_commits))
+    today_accent = c["green"] if today_commits > 0 else c["indigo"]
+    today_goal = max(int(m.get("best_day_count", 0)), 10)
+    today_ratio = min(1.0, max(0.08 if today_commits > 0 else 0.0, today_commits / today_goal))
+
+    short_stack = {"JavaScript": "JS", "TypeScript": "TS", "Jupyter Notebook": "Jupyter"}
+    sec_short = [short_stack.get(x, x) for x in secondary_langs]
+
+    contrib_sub = f"{m['public_commits']} pub · {m['private_contributions']} priv · {m['new_repos']} new"
+    today_sub = f"{today_pub} pub · {today_priv} priv" if today_commits == today_cnt else f"{today_pub} pub · {today_priv} priv · {today_cnt} tot"
+    proj_sub = f"{m['private_repos']} priv · {m['total_all_commits']:,} commits"
+    streak_sub = f"{m['last7_total']} in 7d · best {m['best_day_count']}"
+    stack_sub = f"{' · '.join(sec_short)} · since {m['since_year']}"
 
     cols = [
-        ("Contributions · 12 months", f"{m['total_contributions']:,}", contrib_sub, c["indigo"], 1.0),
+        ("Contributions · 12m", f"{m['total_contributions']:,}", contrib_sub, c["indigo"], 1.0),
+        ("Today's commits", f"{today_commits:,}", today_sub, today_accent, today_ratio),
         ("Public projects", str(m["public_projects"]), proj_sub, c["teal"], min(1.0, max(0.25, m["public_projects"] / max(m["total_repos"], 1)))),
         ("Current streak", f"{m['current_streak']}d", streak_sub, c["amber"], min(1.0, max(0.2, m["current_streak"] / max(m["longest_streak"], 1)))),
         ("Primary language", primary_lang, stack_sub, c["pink"], min(1.0, max(0.35, py_repo_count / max(m["public_projects"], 1))) if primary_obj else 0.7),
     ]
     parts = []
     for i, (label, big, sub, accent, fill_ratio) in enumerate(cols):
-        x = 40 + i * 290
-        bar_w = max(24.0, min(216.0, 216.0 * fill_ratio))
-        big_font = "34" if len(big) > 9 else "38"
+        x = 36 + i * 232
+        bar_track_w = 192.0
+        bar_w = max(18.0, min(bar_track_w, bar_track_w * fill_ratio)) if fill_ratio > 0 else 0.0
+        big_font = "32" if len(big) > 8 else "36"
         parts.append(f"""
-  <g class="rise" style="animation-delay:{0.15 + i * 0.12:.2f}s">
+  <g class="rise" style="animation-delay:{0.12 + i * 0.10:.2f}s">
     <text x="{x}" y="44" font-family="{SANS}" font-size="13" font-weight="600" fill="{c['muted']}">{escape(label)}</text>
     <text x="{x}" y="88" font-family="{SANS}" font-size="{big_font}" font-weight="800" letter-spacing="-1" fill="{c['text']}">{escape(big)}</text>
-    <rect x="{x}" y="102" width="216" height="4" rx="2" fill="{c['grid']}"/>
-    <rect class="bar" style="animation-delay:{0.35 + i * 0.12:.2f}s; transform-origin:{x}px 104px" x="{x}" y="102" width="{bar_w:.1f}" height="4" rx="2" fill="{accent}"/>
-    <text x="{x}" y="128" font-family="{SANS}" font-size="12.5" fill="{c['faint']}">{escape(trunc(sub, 34))}</text>
+    <rect x="{x}" y="102" width="{bar_track_w:.0f}" height="4" rx="2" fill="{c['grid']}"/>
+    <rect class="bar" style="animation-delay:{0.32 + i * 0.10:.2f}s; transform-origin:{x}px 104px" x="{x}" y="102" width="{bar_w:.1f}" height="4" rx="2" fill="{accent}"/>
+    <text x="{x}" y="128" font-family="{SANS}" font-size="12" fill="{c['faint']}">{escape(trunc(sub, 30))}</text>
   </g>""")
         if i:
-            parts.append(f'<line x1="{x - 22}" y1="28" x2="{x - 22}" y2="132" stroke="{c["border"]}" stroke-opacity=".6"/>')
+            parts.append(f'<line x1="{x - 20}" y1="28" x2="{x - 20}" y2="132" stroke="{c["border"]}" stroke-opacity=".6"/>')
 
     trig = trunc(m.get("trigger_label") or "live event", 30)
     return f"""
-<svg width="1200" height="186" viewBox="0 0 1200 186" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{m['total_contributions']} contributions in the last 12 months, {m['public_projects']} public projects, updated {esc_attr(ist_full)}">
+<svg width="1200" height="186" viewBox="0 0 1200 186" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{m['total_contributions']} contributions in the last 12 months, {today_commits} commits today, {m['public_projects']} public projects, updated {esc_attr(ist_full)}">
   <style>
     .rise {{ animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }}
     .bar {{ animation: grow 1.3s cubic-bezier(.2,.7,.2,1) both; }}
