@@ -2,15 +2,15 @@
 <a id="top"></a>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/header-dark.svg?v=1797857340" />
-  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/header-light.svg?v=1797857340" alt="Kanak Poddar — building local-first AI agents, MCP tools, automation and data projects" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/header-dark.svg?v=1797860180" />
+  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/header-light.svg?v=1797860180" alt="Kanak Poddar — building local-first AI agents, MCP tools, automation and data projects" width="100%" />
 </picture>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=kanak2606&style=flat-square&color=818CF8&label=profile%20views" alt="Profile views" />
-  <img src="https://img.shields.io/badge/last%20updated-Dec%2021%20%C2%B7%2018%3A19%20IST-2DD4BF?style=flat-square&logo=githubactions&logoColor=white" alt="Last updated" />
-  <a href="https://github.com/kanak2606/nexusflow"><img src="https://img.shields.io/badge/latest%20push-nexusflow%20%C2%B7%20135%20commits-818CF8?style=flat-square&logo=git&logoColor=white" alt="Latest push" /></a>
-  <a href="https://github.com/kanak2606?tab=overview"><img src="https://img.shields.io/badge/commits%20today-3-3FB950?style=flat-square&logo=git&logoColor=white" alt="Commits today" /></a>
+  <img src="https://img.shields.io/badge/last%20updated-Dec%2021%20%C2%B7%2019%3A06%20IST-2DD4BF?style=flat-square&logo=githubactions&logoColor=white" alt="Last updated" />
+  <a href="https://github.com/kanak2606/nexusflow"><img src="https://img.shields.io/badge/latest%20push-nexusflow%20%C2%B7%20136%20commits-818CF8?style=flat-square&logo=git&logoColor=white" alt="Latest push" /></a>
+  <a href="https://github.com/kanak2606?tab=overview"><img src="https://img.shields.io/badge/commits%20today-4-3FB950?style=flat-square&logo=git&logoColor=white" alt="Commits today" /></a>
   <a href="https://github.com/kanak2606?tab=repositories"><img src="https://img.shields.io/badge/public%20projects-7-2DD4BF?style=flat-square&logo=github&logoColor=white" alt="Public projects" /></a>
   <a href="https://github.com/kanak2606?tab=followers"><img src="https://img.shields.io/github/followers/kanak2606?style=flat-square&color=F472B6&label=followers&logo=github&logoColor=white" alt="Followers" /></a>
   <a href="https://m8ven.ai/publisher/kanak2606"><img src="https://m8ven.ai/badge/mcp/kanak2606/manifest?variant=verified" alt="M8ven Verified Publisher" /></a>
@@ -26,7 +26,7 @@
 </p>
 
 <!-- LIVE-SYNC-BAR:START -->
-<p align="center"><sub>⚡ <b>Real-time sync</b> · Last updated: <b>Dec 21, 2026 · 18:19 IST</b> (<code>Dec 21, 2026 · 12:49 UTC</code>) · Today: <b>3 commits</b> · Latest push: <a href="https://github.com/kanak2606/nexusflow"><b>nexusflow</b></a> (Dec 21, 2026) · Trigger: <code>push -> kanak2606/nexusflow</code></sub></p>
+<p align="center"><sub>⚡ <b>Real-time sync</b> · Last updated: <b>Dec 21, 2026 · 19:06 IST</b> (<code>Dec 21, 2026 · 13:36 UTC</code>) · Today: <b>4 commits</b> · Latest push: <a href="https://github.com/kanak2606/nexusflow"><b>nexusflow</b></a> (Dec 21, 2026) · Trigger: <code>push -> kanak2606/nexusflow</code></sub></p>
 <!-- LIVE-SYNC-BAR:END -->
 
 ## About
@@ -40,25 +40,25 @@ I build tools that run on my own machine first — agent pipelines I can see and
 ## Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/stats-dark.svg?v=1797857340" />
-  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/stats-light.svg?v=1797857340" alt="422 contributions in the last 12 months, 3 commits today, 7 public projects, updated Dec 21, 2026 · 18:19 IST" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/stats-dark.svg?v=1797860180" />
+  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/stats-light.svg?v=1797860180" alt="423 contributions in the last 12 months, 4 commits today, 7 public projects, updated Dec 21, 2026 · 19:06 IST" width="100%" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/activity-dark.svg?v=1797857340" />
-  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/activity-light.svg?v=1797857340" alt="Live languages breakdown and 12-month contribution velocity" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/activity-dark.svg?v=1797860180" />
+  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/activity-light.svg?v=1797860180" alt="Live languages breakdown and 12-month contribution velocity" width="100%" />
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/output/github-snake-dark.svg?v=1797857340" />
-  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/output/github-snake.svg?v=1797857340" alt="Contribution graph being eaten by a snake" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/output/github-snake-dark.svg?v=1797860180" />
+  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/output/github-snake.svg?v=1797860180" alt="Contribution graph being eaten by a snake" width="100%" />
 </picture>
 
 ## Everything I've Built So Far
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/timeline-dark.svg?v=1797857340" />
-  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/timeline-light.svg?v=1797857340" alt="Journey timeline from 2020 to today" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/timeline-dark.svg?v=1797860180" />
+  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/timeline-light.svg?v=1797860180" alt="Journey timeline from 2020 to today" width="100%" />
 </picture>
 
 <p align="center"><sub>Expand any project below for the full story.</sub></p>
@@ -66,7 +66,7 @@ I build tools that run on my own machine first — agent pipelines I can see and
 ### Agents & Automation
 
 <details>
-<summary><b>NexusFlow</b> — visual AI agent orchestration studio &nbsp;<code>2026</code> <code>JavaScript</code> <code>135 commits</code> <code>updated Dec 21, 2026</code></summary>
+<summary><b>NexusFlow</b> — visual AI agent orchestration studio &nbsp;<code>2026</code> <code>JavaScript</code> <code>136 commits</code> <code>updated Dec 21, 2026</code></summary>
 <br />
 
 A local web studio for designing and running autonomous AI workflows on a drag-and-drop canvas.
@@ -177,12 +177,12 @@ Most of my day-to-day building happens in private repositories. Their names and 
 <p align="center"><sub>Every card is clickable — it opens the repository.</sub></p>
 
 <p align="center">
-  <a href="https://github.com/kanak2606/nexusflow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-nexusflow-dark.svg?v=1797857340" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-nexusflow-light.svg?v=1797857340" alt="NexusFlow — visual AI agent orchestration" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/manifest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-manifest-dark.svg?v=1797857340" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-manifest-light.svg?v=1797857340" alt="Manifest — local-first second brain with MCP" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Voice-Assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-voice-dark.svg?v=1797857340" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-voice-light.svg?v=1797857340" alt="Voice Assistant — Python desktop assistant" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Whatsapp-Chatbot-Openai-Twilio"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-whatsapp-dark.svg?v=1797857340" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-whatsapp-light.svg?v=1797857340" alt="WhatsApp AI Bot — OpenAI and Twilio chatbot" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Movie-Ratings-Dataset-Analysis-"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-movies-dark.svg?v=1797857340" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-movies-light.svg?v=1797857340" alt="Movie Ratings Analysis — regression-based imputation" width="49%" /></picture></a>
-  <a href="https://github.com/kanak2606/Predicting-Steel-Item-Prices-A-Regression-Analysis-using-Daily-Offers-Dataset"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-steel-dark.svg?v=1797857340" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-steel-light.svg?v=1797857340" alt="Steel Price Regression — price prediction" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/nexusflow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-nexusflow-dark.svg?v=1797860180" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-nexusflow-light.svg?v=1797860180" alt="NexusFlow — visual AI agent orchestration" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/manifest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-manifest-dark.svg?v=1797860180" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-manifest-light.svg?v=1797860180" alt="Manifest — local-first second brain with MCP" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Voice-Assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-voice-dark.svg?v=1797860180" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-voice-light.svg?v=1797860180" alt="Voice Assistant — Python desktop assistant" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Whatsapp-Chatbot-Openai-Twilio"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-whatsapp-dark.svg?v=1797860180" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-whatsapp-light.svg?v=1797860180" alt="WhatsApp AI Bot — OpenAI and Twilio chatbot" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Movie-Ratings-Dataset-Analysis-"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-movies-dark.svg?v=1797860180" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-movies-light.svg?v=1797860180" alt="Movie Ratings Analysis — regression-based imputation" width="49%" /></picture></a>
+  <a href="https://github.com/kanak2606/Predicting-Steel-Item-Prices-A-Regression-Analysis-using-Daily-Offers-Dataset"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-steel-dark.svg?v=1797860180" /><img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/card-steel-light.svg?v=1797860180" alt="Steel Price Regression — price prediction" width="49%" /></picture></a>
 </p>
 
 ## Toolbox
@@ -205,8 +205,8 @@ Most of my day-to-day building happens in private repositories. Their names and 
 
 <a href="#top">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/footer-dark.svg?v=1797857340" />
-  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/footer-light.svg?v=1797857340" alt="Thanks for stopping by — back to top" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/footer-dark.svg?v=1797860180" />
+  <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/footer-light.svg?v=1797860180" alt="Thanks for stopping by — back to top" width="100%" />
 </picture>
 </a>
 
