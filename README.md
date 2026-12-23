@@ -31,7 +31,7 @@
 
 ## About
 
-I build local-first tools on my own machine: agent pipelines I can see and rewire, a second brain stored in SQLite, and scripts that handle repetitive tasks. I started in data work with regression models, demand forecasting, and Tableau dashboards, so I still look at the data before automating around it.
+I build local-first tools: visual agent pipelines, a second brain stored in SQLite, and scripts for repetitive tasks. Starting in data work with regression models, demand forecasting, and Tableau shaped that habit—understand the data first, then automate around it.
 
 | Building | Exploring | Background |
 | :-- | :-- | :-- |
