@@ -159,7 +159,7 @@ def header(t: str, name: str, m: dict | None = None) -> str:
         "building local-first AI agents",
         "wiring MCP into everyday tools",
         "automating the repetitive stuff",
-        "turning raw data into insight",
+        "cleaning data, building models",
     ]
     char_w, x0, y0 = 13.2, 92, 186
     n = len(phrases)
@@ -520,10 +520,10 @@ ICONS = {
 
 CARDS = [
     ("nexusflow", "NexusFlow", "nexusflow", "AI AGENTS", "2026",
-     "Drag-and-drop studio for composing agent pipelines: triggers, Gemini CLI workers, GitHub-synced skills and ready-made templates.",
+     "Drag-and-drop canvas for wiring triggers, Gemini CLI tasks, GitHub skills, and starter templates.",
      ["JavaScript", "Node.js", "Gemini CLI"], "indigo", "flow"),
     ("manifest", "Manifest", "manifest", "PKM · MCP", "2026",
-     "Self-hosted second brain with notes, wikilinks, habits, focus timer, a built-in MCP server and a live kiosk display.",
+     "Self-hosted notes, wikilinks, habits, focus timer, an MCP server, and a tablet dashboard.",
      ["FastAPI", "SQLite FTS5", "MCP"], "teal", "brain"),
     ("voice", "Voice Assistant", "Voice-Assistant", "VOICE AI", "2023",
      "Windows desktop assistant that listens for spoken commands, searches Wikipedia, opens sites, plays music and tells the time.",
