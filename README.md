@@ -34,7 +34,7 @@
 
 <p align="center">
   <a href="https://kanak-portfolio-xi.vercel.app">
-    <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/portfolio-live-dark.gif" alt="Kanak Poddar 3D portfolio home screen in dark mode" width="100%" />
+    <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/portfolio-live-dark.webp" alt="Kanak Poddar 3D portfolio home screen in dark mode" width="100%" />
   </a>
 </p>
 
