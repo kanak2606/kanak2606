@@ -598,11 +598,12 @@ def enhance_svg(
     today_commit_unit = "COMMIT" if today_commits_val == 1 else "COMMITS"
     today_accent = c["teal"] if today_cnt > 0 else c["indigo"]
 
-    # Updated timestamp (IST for local clarity + trigger source)
+    # Updated timestamp (IST for local clarity + compact trigger source that never collides with Today pill)
     updated_ist = updated_utc.astimezone(IST)
-    updated_str = updated_ist.strftime("%b %d, %Y · %H:%M IST")
+    updated_str = updated_ist.strftime("%b %d · %H:%M IST")
     if trigger_label:
-        updated_str = f"{updated_str} · {trunc(trigger_label, 28)}"
+        clean_trig = re.sub(rf"(?i)\b{re.escape(LOGIN)}/", "", trigger_label.strip()).replace("->", "→")
+        updated_str = f"{updated_str} · {trunc(clean_trig, 22)}"
 
     # Full-width 4-metric strip (matching stats-dark.svg typography scale!)
     best_cnt = int(st["best_day"]["contributionCount"])
@@ -688,6 +689,7 @@ def enhance_svg(
   </style>
   <defs>
     <clipPath id="sk-frame"><rect width="1200" height="764" rx="16"/></clipPath>
+    <clipPath id="sk-hdr-clip"><rect x="36" y="12" width="772" height="76"/></clipPath>
     <clipPath id="sk-feed-clip"><rect x="36" y="96" width="1128" height="54" rx="12"/></clipPath>
     <radialGradient id="sk-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1120 10) scale(520 260)">
       <stop offset="0" stop-color="{c['indigo']}" stop-opacity="{sc['glow_opacity']}"/>
@@ -717,19 +719,19 @@ def enhance_svg(
   <rect x=".75" y=".75" width="1198.5" height="762.5" rx="15.25" stroke="{c['border']}" stroke-width="1.5"/>
 
   <!-- Row 1A: Header Title & Today Pill -->
-  <g class="sk-rise">
+  <g class="sk-rise" clip-path="url(#sk-hdr-clip)">
     <circle class="sk-pulse" cx="46" cy="40" r="6" fill="{c['teal']}"/>
     <circle cx="46" cy="40" r="6" fill="{c['teal']}"/>
     <text x="64" y="49" font-family="{SANS}" font-size="28" font-weight="800" letter-spacing="-.5" fill="{c['text']}">Contribution Activity</text>
-    <text x="38" y="75" font-family="{MONO}" font-size="14.5" fill="{c['muted']}">{st['total']:,} contributions · {st['active_days']} active days · updated {escape(updated_str)}</text>
+    <text x="64" y="74" font-family="{MONO}" font-size="13.5" fill="{c['muted']}">{st['total']:,} contributions · {st['active_days']} active days · updated {escape(updated_str)}</text>
   </g>
 
   <g class="sk-rise" style="animation-delay:.06s">
     <rect x="824" y="20" width="340" height="64" rx="14" fill="{today_accent}" fill-opacity=".11" stroke="{today_accent}" stroke-opacity=".48" stroke-width="1.5"/>
     <circle class="sk-pulse-today" cx="850" cy="52" r="6" fill="{today_accent}"/>
     <circle cx="850" cy="52" r="6" fill="{today_accent}"/>
-    <text x="870" y="43" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="{today_accent}">TODAY · {escape(today_short)} · {today_commits_val:,} {today_commit_unit}</text>
-    <text x="870" y="72" font-family="{SANS}" font-size="23" font-weight="800" fill="{c['text']}">{today_cnt:,} {today_unit}</text>
+    <text x="870" y="41" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="{today_accent}">TODAY · {escape(today_short)} · {today_commits_val:,} {today_commit_unit}</text>
+    <text x="870" y="69" font-family="{SANS}" font-size="23" font-weight="800" fill="{c['text']}">{today_cnt:,} {today_unit}</text>
     <rect class="sk-eq1" x="1126" y="42" width="5" height="26" rx="2.5" fill="{today_accent}" opacity=".85"/>
     <rect class="sk-eq2" x="1135" y="36" width="5" height="32" rx="2.5" fill="{today_accent}"/>
     <rect class="sk-eq3" x="1144" y="46" width="5" height="22" rx="2.5" fill="{today_accent}" opacity=".75"/>
