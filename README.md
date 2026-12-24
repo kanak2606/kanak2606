@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="#portfolio"><b>Portfolio</b></a> &nbsp;·&nbsp;
   <a href="#about"><b>About</b></a> &nbsp;·&nbsp;
   <a href="#activity"><b>Activity</b></a> &nbsp;·&nbsp;
   <a href="#everything-ive-built-so-far"><b>Everything I've Built</b></a> &nbsp;·&nbsp;
@@ -28,6 +29,18 @@
 <!-- LIVE-SYNC-BAR:START -->
 <p align="center"><sub>⚡ <b>Real-time sync</b> · Last updated: <b>Dec 24, 2026 · 23:20 IST</b> (<code>Dec 24, 2026 · 17:50 UTC</code>) · Today: <b>18 commits</b> · Latest push: <a href="https://github.com/kanak2606/nexusflow"><b>nexusflow</b></a> (Dec 24, 2026) · Trigger: <code>push -> kanak2606/Poddar-Astrology</code></sub></p>
 <!-- LIVE-SYNC-BAR:END -->
+
+## Portfolio
+
+<p align="center">
+  <a href="https://kanak-portfolio-xi.vercel.app">
+    <img src="https://raw.githubusercontent.com/kanak2606/kanak2606/main/assets/portfolio-live-dark.gif" alt="Kanak Poddar 3D portfolio home screen in dark mode" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Three.js + WebGL portfolio with a custom GLSL dot-cloud avatar &nbsp;→&nbsp; <a href="https://kanak-portfolio-xi.vercel.app"><b>Open live site (kanak-portfolio-xi.vercel.app)</b></a></sub>
+</p>
 
 ## About
 
